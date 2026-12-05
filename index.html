@@ -2,29 +2,76 @@
 <html lang="tr">
 <head>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18544272325"></script>
+<!-- Google Ads Consent Mode V2 -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-18544272325');
-</script>
+window.dataLayer = window.dataLayer || [];
 
-<!-- Google Ads İletişim Dönüşüm Kodu -->
-<script>
-function gtag_report_conversion(url) {
-  var callback = function () {
-    if (typeof(url) != 'undefined') {
-      window.location = url;
-    }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-18544272325/L1IWCKuj4sMdEMXHzIpF',
-      'event_callback': callback
-  });
-  return false;
+function gtag(){
+  dataLayer.push(arguments);
 }
+
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'analytics_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied'
+});
+
+var adsAllowed = false;
+var adsLoaded = false;
+
+function loadGoogleAds(){
+  if(adsLoaded) return;
+
+  adsLoaded = true;
+
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18544272325', {
+    'allow_ad_personalization_signals': false
+  });
+
+  var script = document.createElement('script');
+  script.async = true;
+  script.src =
+    'https://www.googletagmanager.com/gtag/js?id=AW-18544272325';
+
+  document.head.appendChild(script);
+}
+
+function updateCookieConsent(accepted){
+
+  adsAllowed = accepted;
+
+  gtag('consent', 'update', {
+    'ad_storage': accepted ? 'granted' : 'denied',
+    'analytics_storage': 'denied',
+    'ad_user_data': accepted ? 'granted' : 'denied',
+    'ad_personalization': 'denied'
+  });
+
+  if(accepted){
+    loadGoogleAds();
+  }
+}
+
+function gtag_report_conversion(){
+
+  if(!adsAllowed) return true;
+
+  gtag('event', 'conversion', {
+    'send_to':
+    'AW-18544272325/L1IWCKuj4sMdEMXHzIpF'
+  });
+
+  return true;
+}
+
+try {
+  if(localStorage.getItem('cookieConsentV1') === 'accepted'){
+    updateCookieConsent(true);
+  }
+} catch(e) {}
 </script>
 
 <meta property="og:title" content="Bursa Beyaz Eşya Servisi | Çamaşır Makinesi, Kombi, Klima">
@@ -214,6 +261,94 @@ footer{background:#091626;color:#b4c4d7;padding:30px 0 85px;font-size:11px}
  .mobile-bar .mobile-phone{background:var(--teal);color:#102b40}
  footer{padding-bottom:100px}
 }
+
+/* Cerez onay paneli */
+
+.cookie-banner{
+  position:fixed;
+  bottom:22px;
+  left:20px;
+  right:20px;
+  max-width:760px;
+  margin:auto;
+  background:#10243b;
+  color:#ffffff;
+  padding:24px;
+  border:1px solid #23c8b5;
+  border-radius:16px;
+  box-shadow:0 10px 45px #0004;
+  z-index:9999;
+  max-height:75vh;
+  overflow:auto;
+}
+
+.cookie-banner[hidden]{
+  display:none !important;
+}
+
+.cookie-banner h3{
+  font-size:20px;
+  margin-bottom:10px;
+  color:#23c8b5;
+}
+
+.cookie-banner p{
+  font-size:14px;
+  line-height:1.7;
+  margin-bottom:12px;
+}
+
+.cookie-banner a{
+  color:#23c8b5;
+  text-decoration:underline;
+}
+
+.cookie-actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+
+.cookie-actions button{
+  flex:1;
+  padding:13px 18px;
+  border:0;
+  border-radius:9px;
+  font-weight:700;
+  cursor:pointer;
+  background:#23c8b5;
+  color:#10243b;
+}
+
+.cookie-settings{
+  background:none;
+  border:0;
+  color:#23c8b5;
+  cursor:pointer;
+  font-weight:700;
+  text-decoration:underline;
+  margin-top:12px;
+}
+
+@media(max-width:680px){
+
+  .cookie-banner{
+    bottom:78px;
+    left:10px;
+    right:10px;
+    padding:18px;
+  }
+
+  .cookie-actions{
+    flex-direction:column;
+  }
+
+  .cookie-actions button{
+    width:100%;
+  }
+}
+  
 </style>
 
 <script type="application/ld+json">
@@ -653,8 +788,13 @@ Gizlilik Politikası ve Kişisel Verilerin Korunması
 </p>
 
 </div>
-   
-   <div class="footer-bottom">
+  <button type="button"
+class="cookie-settings"
+onclick="openCookieSettings()">
+Çerez Tercihlerimi Yönet
+</button>
+
+  <div class="footer-bottom">
   <span>© <span id="year">2026</span> Bursa Beyaz Eşya Teknik Servisi. Tüm hakları saklıdır.</span>
   <span>Servis Hattı: 0850 308 0849</span>
 </div>
@@ -709,6 +849,100 @@ document.getElementById("serviceForm").addEventListener("submit", function(event
   gtag_report_conversion();
   window.open(whatsappUrl, "_blank", "noopener");
 });
+</script>
+<!-- Cerez onay paneli -->
+
+<div id="cookieBanner"
+class="cookie-banner"
+role="region"
+aria-label="Çerez tercihleri"
+hidden>
+
+<h3>Çerez Tercihleriniz</h3>
+
+<p>
+Web sitemizde Google Ads reklam performansını
+ve iletişim bağlantılarına yapılan tıklamaları
+ölçmek amacıyla isteğe bağlı çerezler ve
+benzer teknolojiler kullanılmaktadır.
+</p>
+
+<p>
+Bu teknolojileri kabul edebilir veya
+reddedebilirsiniz. Tercihiniz telefon,
+WhatsApp ve servis hizmetlerimizi
+kullanmanıza engel olmaz.
+</p>
+
+<p>
+<a href="/gizlilik-politikasi.html">
+Gizlilik Politikası ve Kişisel Verilerin Korunması
+</a>
+</p>
+
+<div class="cookie-actions">
+
+<button type="button"
+onclick="saveCookiePreference(true)">
+Kabul Et
+</button>
+
+<button type="button"
+onclick="saveCookiePreference(false)">
+Reddet
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function saveCookiePreference(accepted){
+
+  var wasAllowed = adsAllowed;
+  var saved = false;
+
+  try {
+    localStorage.setItem(
+      'cookieConsentV1',
+      accepted ? 'accepted' : 'rejected'
+    );
+    saved = true;
+  } catch(e) {}
+
+  updateCookieConsent(accepted);
+
+  document.getElementById('cookieBanner').hidden = true;
+
+  if(!accepted && wasAllowed && saved){
+    window.location.reload();
+  }
+}
+
+function openCookieSettings(){
+
+  document.getElementById('cookieBanner').hidden = false;
+
+}
+
+(function(){
+
+  var preference = null;
+
+  try {
+    preference = localStorage.getItem('cookieConsentV1');
+  } catch(e) {}
+
+  if(preference !== 'accepted' &&
+     preference !== 'rejected'){
+
+    openCookieSettings();
+
+  }
+
+})();
+
 </script>
 </body>
 </html>
