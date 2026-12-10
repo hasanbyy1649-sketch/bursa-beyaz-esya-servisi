@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<!DOCTYPE html>
-<html lang="tr">
-<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!-- Google Tag Manager -->
 <script>
@@ -21,6 +20,7 @@ gtag('consent', 'default', {
 });
 
 var gtmLoaded = false;
+var adsAllowed = false;
 
 function loadGoogleTagManager(){
   if(gtmLoaded) return;
@@ -38,13 +38,39 @@ function loadGoogleTagManager(){
 
   document.head.appendChild(script);
 }
+
+function updateCookieConsent(accepted){
+  adsAllowed = accepted;
+  gtag('consent', 'update', {
+    ad_storage: accepted ? 'granted' : 'denied',
+    analytics_storage: 'denied',
+    ad_user_data: accepted ? 'granted' : 'denied',
+    ad_personalization: 'denied'
+  });
+  if(accepted) loadGoogleTagManager();
+}
+function setCookiePreference(accepted){
+  try { localStorage.setItem('cookieConsentV1', accepted ? 'accepted' : 'rejected'); } catch(e) {}
+  updateCookieConsent(accepted);
+  document.getElementById('cookiePreferences').hidden = true;
+}
+function gtag_report_conversion(){
+  if(adsAllowed) window.dataLayer.push({event: 'contact_conversion'});
+  return true;
+}
+try {
+  if(localStorage.getItem('cookieConsentV1') === 'accepted') updateCookieConsent(true);
+} catch(e) {}
+document.addEventListener('DOMContentLoaded', function(){
+  var preference = null;
+  try { preference = localStorage.getItem('cookieConsentV1'); } catch(e) {}
+  document.getElementById('cookiePreferences').hidden = preference === 'accepted' || preference === 'rejected';
+  document.querySelectorAll('a[href^="tel:"], a[href^="https://wa.me/"]').forEach(function(link){
+    link.addEventListener('click', gtag_report_conversion);
+  });
+});
 </script>
 <!-- End Google Tag Manager -->
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Bursa Beyaz Eşya Servisi | Çamaşır Makinesi ve Buzdolabı</title>
 <meta name="description" content="Bursa Beyaz Eşya Teknik Servis, bağımsız özel teknik servis olarak çamaşır makinesi, bulaşık makinesi ve buzdolabı bakım, tamir ve onarım hizmeti sunmaktadır. Yetkili servis değildir.">
@@ -468,5 +494,14 @@ Gizlilik Politikası ve Kişisel Verilerin Korunması
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
+<div style="text-align:center;padding:20px"><button type="button" onclick="document.getElementById('cookiePreferences').hidden = false">Çerez Tercihlerimi Yönet</button></div>
+<section id="cookiePreferences" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:1000;background:white;color:#10243b;margin:0;padding:18px;box-shadow:0 -2px 12px #0002;">
+<div style="max-width:1100px;margin:auto">
+<strong>Çerez tercihleri</strong>
+<p>Reklam ölçümü için isteğe bağlı Google etiketleri kullanıyoruz. Kabul etmeden de hizmetlerimize ulaşabilirsiniz. <a href="/gizlilik-politikasi.html">Gizlilik Politikası</a></p>
+<button type="button" onclick="setCookiePreference(true)">Kabul Et</button>
+<button type="button" onclick="setCookiePreference(false)">Reddet</button>
+</div>
+</section>
 </body>
 </html>
