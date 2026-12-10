@@ -2,7 +2,8 @@
 <html lang="tr">
 <head>
 
-<!-- Google Ads Consent Mode V2 -->
+
+<!-- Google Tag Manager ve Consent Mode V2 -->
 <script>
 window.dataLayer = window.dataLayer || [];
 
@@ -18,23 +19,25 @@ gtag('consent', 'default', {
 });
 
 var adsAllowed = false;
-var adsLoaded = false;
+var gtmLoaded = false;
 
-function loadGoogleAds(){
-  if(adsLoaded) return;
+function loadGoogleTagManager(){
 
-  adsLoaded = true;
+  if(gtmLoaded) return;
 
-  gtag('js', new Date());
+  gtmLoaded = true;
 
-  gtag('config', 'AW-18544272325', {
-    'allow_ad_personalization_signals': false
+  window.dataLayer.push({
+    'gtm.start': new Date().getTime(),
+    event: 'gtm.js'
   });
 
   var script = document.createElement('script');
+
   script.async = true;
+
   script.src =
-    'https://www.googletagmanager.com/gtag/js?id=AW-18544272325';
+    'https://www.googletagmanager.com/gtm.js?id=GTM-WWSQLJZF';
 
   document.head.appendChild(script);
 }
@@ -51,7 +54,7 @@ function updateCookieConsent(accepted){
   });
 
   if(accepted){
-    loadGoogleAds();
+    loadGoogleTagManager();
   }
 }
 
@@ -59,9 +62,8 @@ function gtag_report_conversion(){
 
   if(!adsAllowed) return true;
 
-  gtag('event', 'conversion', {
-    'send_to':
-    'AW-18544272325/L1IWCKuj4sMdEMXHzIpF'
+  window.dataLayer.push({
+    event: 'contact_conversion'
   });
 
   return true;
@@ -73,6 +75,8 @@ try {
   }
 } catch(e) {}
 </script>
+<!-- End Google Tag Manager -->
+
 
 <meta property="og:title" content="Bursa Beyaz Eşya Servisi | Çamaşır Makinesi, Kombi, Klima">
 <meta property="og:description" content="Bursa beyaz eşya servisi: Çamaşır makinesi, bulaşık makinesi ve buzdolabı arıza, bakım ve onarım desteği. Osmangazi, Nilüfer, Yıldırım. Bizi arayın.">
