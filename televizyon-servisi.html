@@ -68,11 +68,14 @@ function setCookiePreference(accepted){
 }
 
 function gtag_report_conversion(){
-  if(adsAllowed){
-    window.dataLayer.push({
-      event: 'contact_conversion'
-    });
-  }
+
+  if(!adsAllowed) return true;
+
+  gtag('event', 'conversion', {
+    'send_to': 'AW-18626797547/N44fCO6soskdEOu_-bFF',
+    'value': 1.0,
+    'currency': 'TRY'
+  });
 
   return true;
 }
